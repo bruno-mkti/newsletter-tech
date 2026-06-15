@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE — Tecnologia & Marketing Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f4ef;
+    --pulse: #ff3b57;
+    --electric: #2563ff;
+    --muted: #8a8a9a;
+    --card: #ffffff;
+    --border: #e2e1db;
+    --tag-tech: #dbeafe;   --tag-tech-text: #1d4ed8;
+    --tag-mkt: #fce7f3;    --tag-mkt-text: #9d174d;
+    --tag-ai: #f3e8ff;     --tag-ai-text: #6b21a8;
+    --success: #16a34a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'Space Grotesk',sans-serif; min-height:100vh; }
+
+  /* ── HEADER ── */
+  header { background:var(--ink); color:white; padding:0 clamp(1rem,5vw,3rem); }
+  .header-top { display:flex; align-items:center; justify-content:space-between; padding:1rem 0 0.75rem; border-bottom:1px solid rgba(255,255,255,.1); }
+  .logo { font-family:'DM Serif Display',serif; font-size:clamp(2rem,5vw,3.2rem); letter-spacing:-0.02em; line-height:1; }
+  .logo span { color:var(--pulse); }
+  .header-right { display:flex; align-items:center; gap:1rem; }
+  .live-badge { display:flex; align-items:center; gap:0.5rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--pulse); letter-spacing:0.1em; text-transform:uppercase; }
+  .live-dot { width:8px; height:8px; background:var(--pulse); border-radius:50%; animation:pulse-dot 1.5s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+  .header-subscribe-btn { padding:0.5rem 1.1rem; background:var(--pulse); color:white; border:none; border-radius:6px; font-family:'Space Grotesk',sans-serif; font-size:0.78rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:0.4rem; transition:all .2s; }
+  .header-subscribe-btn:hover { background:#e02244; transform:translateY(-1px); }
+  .header-meta { display:flex; align-items:center; justify-content:space-between; padding:0.6rem 0; font-size:0.72rem; color:rgba(255,255,255,.45); font-family:'JetBrains Mono',monospace; letter-spacing:0.04em; flex-wrap:wrap; gap:0.5rem; }
+  #update-timer { color:rgba(255,255,255,.65); }
+  #sub-count-header { color:rgba(255,255,255,.5); }
+
+  /* ── HERO SUBSCRIBE BANNER ── */
+  .hero-subscribe {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1040 50%, #0a0a0f 100%);
+    padding: clamp(2rem,5vw,3.5rem) clamp(1rem,5vw,3rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-subscribe::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(37,99,255,.25) 0%, transparent 70%);
+  }
+  .hero-sub-inner { position:relative; z-index:1; max-width:560px; margin:0 auto; }
+  .hero-sub-eyebrow { font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--pulse); margin-bottom:0.75rem; }
+  .hero-sub-title { font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,3.5vw,2.4rem); color:white; line-height:1.2; margin-bottom:0.75rem; }
+  .hero-sub-title em { color:var(--pulse); font-style:normal; }
+  .hero-sub-desc { font-size:0.9rem; color:rgba(255,255,255,.6); margin-bottom:1.75rem; line-height:1.6; }
+  .hero-sub-form { display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center; }
+  .hero-sub-form input[type=text],
+  .hero-sub-form input[type=email] {
+    flex:1; min-width:180px; max-width:220px;
+    padding:0.75rem 1rem; border:1.5px solid rgba(255,255,255,.15);
+    border-radius:8px; background:rgba(255,255,255,.08); color:white;
+    font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none;
+    transition:border-color .2s;
+  }
+  .hero-sub-form input::placeholder { color:rgba(255,255,255,.35); }
+  .hero-sub-form input:focus { border-color:var(--electric); }
+  .hero-sub-btn {
+    padding:0.75rem 1.5rem; background:var(--pulse); color:white; border:none;
+    border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:0.875rem;
+    font-weight:700; cursor:pointer; transition:all .2s; white-space:nowrap;
+  }
+  .hero-sub-btn:hover { background:#e02244; transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,59,87,.35); }
+  .hero-sub-btn:disabled { opacity:.6; cursor:not-allowed; transform:none; box-shadow:none; }
+  .sub-success-msg { display:none; align-items:center; gap:0.5rem; color:#4ade80; font-size:0.9rem; font-weight:600; justify-content:center; }
+  .sub-error-msg { display:none; color:#f87171; font-size:0.82rem; margin-top:0.5rem; }
+  .hero-social-proof { margin-top:1.25rem; font-size:0.75rem; color:rgba(255,255,255,.35); font-family:'JetBrains Mono',monospace; }
+  .hero-social-proof strong { color:rgba(255,255,255,.6); }
+
+  /* ── INTERESTS CHIPS ── */
+  .interests-row { display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; margin-bottom:1.25rem; }
+  .interest-chip {
+    padding:0.35rem 0.8rem; border:1.5px solid rgba(255,255,255,.2); border-radius:20px;
+    font-size:0.75rem; font-weight:500; cursor:pointer; color:rgba(255,255,255,.5);
+    transition:all .2s; background:transparent; font-family:'Space Grotesk',sans-serif;
+  }
+  .interest-chip.selected { border-color:var(--electric); background:rgba(37,99,255,.25); color:white; }
+  .interest-chip:hover:not(.selected) { border-color:rgba(255,255,255,.5); color:rgba(255,255,255,.8); }
+  .interests-label { font-size:0.78rem; color:rgba(255,255,255,.4); margin-bottom:0.6rem; font-family:'JetBrains Mono',monospace; letter-spacing:.06em; }
+
+  /* ── PAGE LAYOUT ── */
+  .page { max-width:1200px; margin:0 auto; padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,2rem); }
+
+  /* ── CONTROLS ── */
+  .controls { display:flex; gap:0.75rem; margin-bottom:2rem; flex-wrap:wrap; align-items:center; }
+  .search-wrap { position:relative; flex:1; min-width:200px; }
+  .search-wrap input { width:100%; padding:0.65rem 1rem 0.65rem 2.6rem; border:1.5px solid var(--border); border-radius:8px; background:white; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; color:var(--ink); outline:none; transition:border-color .2s; }
+  .search-wrap input:focus { border-color:var(--electric); }
+  .search-icon { position:absolute; left:.75rem; top:50%; transform:translateY(-50%); color:var(--muted); font-size:1rem; }
+  .filter-btn { padding:0.65rem 1.1rem; border:1.5px solid var(--border); border-radius:8px; background:white; font-family:'Space Grotesk',sans-serif; font-size:0.8rem; font-weight:500; cursor:pointer; color:var(--muted); transition:all .2s; white-space:nowrap; }
+  .filter-btn.active { border-color:var(--ink); background:var(--ink); color:white; }
+  .filter-btn:hover:not(.active) { border-color:var(--ink); color:var(--ink); }
+  .refresh-btn { padding:0.65rem 1.2rem; background:var(--pulse); color:white; border:none; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:0.8rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:0.4rem; transition:all .2s; white-space:nowrap; }
+  .refresh-btn:hover { background:#e02244; transform:translateY(-1px); }
+  .refresh-btn:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+  .refresh-btn.spinning .refresh-icon { animation:spin .7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* ── SECTION LABEL ── */
+  .section-label { font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* ── FEATURED ── */
+  .featured-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:1.25rem; margin-bottom:2.5rem; }
+  @media(max-width:720px){ .featured-grid{grid-template-columns:1fr} }
+
+  /* ── CARDS ── */
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; transition:transform .2s,box-shadow .2s; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,.1); }
+  .card-body { padding:1.4rem; flex:1; display:flex; flex-direction:column; }
+  .card-tag { display:inline-block; padding:0.2rem 0.55rem; border-radius:4px; font-size:0.65rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-bottom:0.75rem; font-family:'JetBrains Mono',monospace; }
+  .tag-tech { background:var(--tag-tech); color:var(--tag-tech-text); }
+  .tag-marketing { background:var(--tag-mkt); color:var(--tag-mkt-text); }
+  .tag-ia { background:var(--tag-ai); color:var(--tag-ai-text); }
+  .tag-social { background:#dcfce7; color:#166534; }
+  .card-title { font-family:'DM Serif Display',serif; font-size:1.15rem; line-height:1.3; margin-bottom:0.6rem; color:var(--ink); }
+  .card--featured .card-title { font-size:clamp(1.3rem,2.5vw,1.6rem); }
+  .card-summary { font-size:0.875rem; line-height:1.6; color:#4a4a5a; flex:1; }
+  .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border); font-size:0.72rem; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+  .card-source { font-weight:500; color:var(--electric); }
+  .news-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; margin-bottom:3rem; }
+  .card--small .card-title { font-size:0.95rem; }
+
+  /* ── STATUS ── */
+  .status-bar { display:flex; align-items:center; justify-content:space-between; padding:0.7rem 1rem; background:white; border:1px solid var(--border); border-radius:8px; margin-bottom:1.5rem; font-size:0.78rem; color:var(--muted); font-family:'JetBrains Mono',monospace; flex-wrap:wrap; gap:0.5rem; }
+  .status-ok { color:var(--success); font-weight:600; }
+  .status-loading { color:var(--electric); font-weight:600; }
+  .status-error { color:var(--pulse); font-weight:600; }
+  .progress-bar { height:2px; background:var(--border); border-radius:1px; overflow:hidden; margin-bottom:1.5rem; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--pulse),var(--electric)); width:0%; transition:width .3s ease; border-radius:1px; }
+
+  /* ── SKELETON ── */
+  .skeleton { background:linear-gradient(90deg,#ececec 25%,#f5f5f5 50%,#ececec 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:6px; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .skeleton-card { background:white; border:1px solid var(--border); border-radius:12px; padding:1.4rem; }
+  .skeleton-tag { height:18px; width:70px; margin-bottom:.75rem; }
+  .skeleton-title { height:22px; width:90%; margin-bottom:.4rem; }
+  .skeleton-title-2 { height:22px; width:65%; margin-bottom:.75rem; }
+  .skeleton-text { height:14px; width:100%; margin-bottom:.3rem; }
+  .skeleton-text-2 { height:14px; width:80%; margin-bottom:.3rem; }
+  .skeleton-text-3 { height:14px; width:90%; margin-bottom:1rem; }
+  .skeleton-footer { height:14px; width:50%; margin-top:1rem; }
+
+  /* ── MODAL ── */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000; align-items:center; justify-content:center; padding:1rem; backdrop-filter:blur(4px); }
+  .modal-overlay.open { display:flex; animation:fadeIn .2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal { background:white; border-radius:16px; max-width:480px; width:100%; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.25); animation:slideUp .25s ease; }
+  @keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-header { background:var(--ink); padding:1.5rem; display:flex; align-items:flex-start; justify-content:space-between; }
+  .modal-title { font-family:'DM Serif Display',serif; font-size:1.4rem; color:white; }
+  .modal-sub { font-size:0.8rem; color:rgba(255,255,255,.5); margin-top:0.25rem; font-family:'JetBrains Mono',monospace; }
+  .modal-close { background:none; border:none; color:rgba(255,255,255,.5); font-size:1.4rem; cursor:pointer; line-height:1; padding:0; transition:color .2s; }
+  .modal-close:hover { color:white; }
+  .modal-body { padding:1.5rem; }
+  .modal-field { margin-bottom:1.1rem; }
+  .modal-label { display:block; font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:0.4rem; letter-spacing:.02em; }
+  .modal-input { width:100%; padding:0.7rem 1rem; border:1.5px solid var(--border); border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; color:var(--ink); outline:none; transition:border-color .2s; }
+  .modal-input:focus { border-color:var(--electric); }
+  .modal-input.error { border-color:var(--pulse); }
+  .modal-error { font-size:0.75rem; color:var(--pulse); margin-top:0.3rem; display:none; }
+  .modal-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem; }
+  .modal-chip { padding:0.3rem 0.75rem; border:1.5px solid var(--border); border-radius:20px; font-size:0.75rem; font-weight:500; cursor:pointer; color:var(--muted); transition:all .2s; background:white; font-family:'Space Grotesk',sans-serif; }
+  .modal-chip.selected { border-color:var(--electric); background:#eff6ff; color:var(--electric); }
+  .modal-freq { display:flex; gap:0.5rem; margin-top:0.5rem; }
+  .freq-opt { flex:1; }
+  .freq-opt input[type=radio] { display:none; }
+  .freq-opt label { display:block; padding:0.5rem; border:1.5px solid var(--border); border-radius:8px; text-align:center; font-size:0.78rem; cursor:pointer; color:var(--muted); transition:all .2s; }
+  .freq-opt input:checked + label { border-color:var(--electric); background:#eff6ff; color:var(--electric); font-weight:600; }
+  .modal-submit { width:100%; padding:0.9rem; background:var(--pulse); color:white; border:none; border-radius:10px; font-family:'Space Grotesk',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all .2s; margin-top:0.5rem; }
+  .modal-submit:hover { background:#e02244; transform:translateY(-1px); }
+  .modal-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+  .modal-success { display:none; text-align:center; padding:2rem 1.5rem; }
+  .modal-success-icon { font-size:3rem; margin-bottom:1rem; }
+  .modal-success-title { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--ink); margin-bottom:0.5rem; }
+  .modal-success-text { font-size:0.875rem; color:var(--muted); line-height:1.6; }
+  .modal-divider { height:1px; background:var(--border); margin:1rem 0; }
+
+  /* ── ADMIN PANEL ── */
+  .admin-panel { background:var(--ink); color:white; padding:clamp(1.5rem,4vw,2.5rem) clamp(1rem,4vw,2rem); margin-top:2rem; }
+  .admin-inner { max-width:1200px; margin:0 auto; }
+  .admin-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+  .admin-title { font-family:'DM Serif Display',serif; font-size:1.3rem; }
+  .admin-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0.75rem; margin-bottom:1.5rem; }
+  .admin-stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:1rem; }
+  .admin-stat-num { font-family:'DM Serif Display',serif; font-size:1.8rem; color:white; line-height:1; }
+  .admin-stat-label { font-size:0.72rem; color:rgba(255,255,255,.45); font-family:'JetBrains Mono',monospace; margin-top:0.3rem; letter-spacing:.06em; text-transform:uppercase; }
+  .admin-table-wrap { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:10px; overflow:hidden; }
+  .admin-table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+  .admin-table th { padding:0.7rem 1rem; text-align:left; font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.4); border-bottom:1px solid rgba(255,255,255,.08); }
+  .admin-table td { padding:0.75rem 1rem; border-bottom:1px solid rgba(255,255,255,.05); color:rgba(255,255,255,.8); }
+  .admin-table tr:last-child td { border-bottom:none; }
+  .admin-table tr:hover td { background:rgba(255,255,255,.04); }
+  .badge-freq { padding:.15rem .5rem; border-radius:4px; font-size:0.65rem; font-weight:600; font-family:'JetBrains Mono',monospace; }
+  .badge-diario { background:rgba(255,59,87,.2); color:#ff8099; }
+  .badge-semanal { background:rgba(37,99,255,.2); color:#93b4ff; }
+  .badge-mensal { background:rgba(107,33,168,.2); color:#c4b5fd; }
+  .admin-empty { text-align:center; padding:2.5rem; color:rgba(255,255,255,.3); font-size:0.875rem; }
+  .admin-export-btn { padding:0.5rem 1rem; border:1px solid rgba(255,255,255,.2); border-radius:6px; background:transparent; color:rgba(255,255,255,.7); font-family:'JetBrains Mono',monospace; font-size:0.7rem; cursor:pointer; transition:all .2s; letter-spacing:.06em; text-transform:uppercase; }
+  .admin-export-btn:hover { border-color:white; color:white; }
+  .admin-clear-btn { padding:0.5rem 1rem; border:1px solid rgba(255,59,87,.3); border-radius:6px; background:transparent; color:rgba(255,59,87,.7); font-family:'JetBrains Mono',monospace; font-size:0.7rem; cursor:pointer; transition:all .2s; letter-spacing:.06em; text-transform:uppercase; }
+  .admin-clear-btn:hover { border-color:var(--pulse); color:var(--pulse); }
+
+  /* ── TOAST ── */
+  .toast { position:fixed; bottom:2rem; right:2rem; background:var(--ink); color:white; padding:0.9rem 1.3rem; border-radius:10px; font-size:0.875rem; font-weight:500; box-shadow:0 8px 30px rgba(0,0,0,.25); z-index:9999; transform:translateY(20px); opacity:0; transition:all .3s ease; display:flex; align-items:center; gap:0.6rem; max-width:320px; }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast-icon { font-size:1.1rem; flex-shrink:0; }
+
+  /* ── INLINE SUBSCRIBE STRIP ── */
+  .subscribe-strip { background:linear-gradient(90deg,#1a1040,#0a0a0f); border-radius:12px; padding:1.5rem 2rem; margin-bottom:2.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+  .strip-text h3 { font-family:'DM Serif Display',serif; font-size:1.1rem; color:white; }
+  .strip-text p { font-size:0.8rem; color:rgba(255,255,255,.5); margin-top:0.2rem; }
+  .strip-btn { padding:0.65rem 1.4rem; background:var(--pulse); color:white; border:none; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; font-weight:700; cursor:pointer; transition:all .2s; white-space:nowrap; flex-shrink:0; }
+  .strip-btn:hover { background:#e02244; transform:translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer { background:#050507; color:rgba(255,255,255,.35); text-align:center; padding:1.75rem; font-size:0.72rem; font-family:'JetBrains Mono',monospace; letter-spacing:.04em; }
+  footer strong { color:rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="header-top">
+    <div class="logo">PULSE<span>.</span></div>
+    <div class="header-right">
+      <div class="live-badge"><div class="live-dot"></div>Ao vivo</div>
+      <button class="header-subscribe-btn" onclick="openModal()">✉ Inscrever-se</button>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span>TECNOLOGIA & MARKETING DIGITAL</span>
+    <span id="update-timer">Próxima atualização em —</span>
+    <span id="sub-count-header"></span>
+    <span id="current-date"></span>
+  </div>
+</header>
+
+<!-- ══════════════ HERO SUBSCRIBE ══════════════ -->
+<div class="hero-subscribe">
+  <div class="hero-sub-inner">
+    <div class="hero-sub-eyebrow">📡 Newsletter gratuita</div>
+    <h2 class="hero-sub-title">Fique por dentro do que <em>importa</em> em tech</h2>
+    <p class="hero-sub-desc">Receba as melhores notícias de tecnologia, IA e marketing digital direto no seu e-mail. Curadas por IA, filtradas por humanos.</p>
+
+    <div class="interests-label">Escolha seus interesses (opcional)</div>
+    <div class="interests-row">
+      <button class="interest-chip selected" data-cat="tech">🖥 Tecnologia</button>
+      <button class="interest-chip selected" data-cat="ia">🤖 Inteligência Artificial</button>
+      <button class="interest-chip selected" data-cat="marketing">📊 Marketing Digital</button>
+      <button class="interest-chip selected" data-cat="social">📱 Social Media</button>
+    </div>
+
+    <div class="hero-sub-form" id="hero-form">
+      <input type="text"  id="hero-name"  placeholder="Seu nome" autocomplete="given-name">
+      <input type="email" id="hero-email" placeholder="seu@email.com" autocomplete="email">
+      <button class="hero-sub-btn" id="hero-btn" onclick="heroSubscribe()">Inscrever grátis →</button>
+    </div>
+    <div class="sub-error-msg" id="hero-error"></div>
+    <div class="sub-success-msg" id="hero-success">
+      <span>✅</span><span>Inscrito com sucesso! Confirme seu e-mail.</span>
+    </div>
+    <div class="hero-social-proof" id="hero-social-proof">
+      <strong id="hero-count">0</strong> pessoas já recebem a PULSE
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN CONTENT ══════════════ -->
+<div class="page">
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Buscar notícias..." oninput="filterNews()">
+    </div>
+    <button class="filter-btn active" onclick="setFilter('all',this)">Tudo</button>
+    <button class="filter-btn" onclick="setFilter('tech',this)">Tecnologia</button>
+    <button class="filter-btn" onclick="setFilter('ia',this)">IA</button>
+    <button class="filter-btn" onclick="setFilter('marketing',this)">Marketing</button>
+    <button class="filter-btn" onclick="setFilter('social',this)">Social Media</button>
+    <button class="refresh-btn" id="refresh-btn" onclick="loadNews()">
+      <span class="refresh-icon">↻</span> Atualizar
+    </button>
+  </div>
+
+  <div class="status-bar">
+    <span id="status-text">Carregando notícias...</span>
+    <span id="news-count"></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="section-label">Destaque</div>
+  <div class="featured-grid" id="featured-container">
+    <div class="skeleton-card card--featured">
+      <div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-title-2"></div><div class="skeleton skeleton-text"></div>
+      <div class="skeleton skeleton-text-2"></div><div class="skeleton skeleton-text-3"></div>
+      <div class="skeleton skeleton-footer"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="skeleton-card"><div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-footer"></div></div>
+      <div class="skeleton-card"><div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-footer"></div></div>
+    </div>
+  </div>
+
+  <!-- inline subscribe strip -->
+  <div class="subscribe-strip">
+    <div class="strip-text">
+      <h3>Gostou do conteúdo?</h3>
+      <p>Receba as notícias do dia diretamente no seu e-mail, de graça.</p>
+    </div>
+    <button class="strip-btn" onclick="openModal()">✉ Quero receber</button>
+  </div>
+
+  <div class="section-label">Mais notícias</div>
+  <div class="news-grid" id="news-container">
+    <div class="skeleton-card"><div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text-2"></div><div class="skeleton skeleton-footer"></div></div>
+    <div class="skeleton-card"><div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text-2"></div><div class="skeleton skeleton-footer"></div></div>
+    <div class="skeleton-card"><div class="skeleton skeleton-tag"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text-2"></div><div class="skeleton skeleton-footer"></div></div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
+<div class="admin-panel">
+  <div class="admin-inner">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">📋 Painel de Inscritos</div>
+        <div style="font-size:0.72rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;margin-top:0.2rem">Dados armazenados localmente neste navegador</div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="admin-export-btn" onclick="exportCSV()">⬇ Exportar CSV</button>
+        <button class="admin-clear-btn" onclick="clearSubscribers()">🗑 Limpar</button>
+      </div>
+    </div>
+    <div class="admin-stats" id="admin-stats">
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-total">0</div><div class="admin-stat-label">Total inscritos</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-diario">0</div><div class="admin-stat-label">Diário</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-semanal">0</div><div class="admin-stat-label">Semanal</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-mensal">0</div><div class="admin-stat-label">Mensal</div></div>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Nome</th><th>E-mail</th><th>Interesses</th><th>Frequência</th><th>Inscrito em</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+      <div class="admin-empty" id="admin-empty">Nenhum inscrito ainda. Seja o primeiro! ☝</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>PULSE</strong> · Curado por IA · Atualizado automaticamente a cada 10 minutos
+</footer>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="modal-overlay" id="modal" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Inscrever-se na PULSE</div>
+        <div class="modal-sub">Grátis · Cancele quando quiser</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-form-area">
+      <div class="modal-field">
+        <label class="modal-label" for="m-name">Nome</label>
+        <input class="modal-input" type="text" id="m-name" placeholder="Como posso te chamar?">
+        <div class="modal-error" id="err-name">Por favor, informe seu nome.</div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="m-email">E-mail</label>
+        <input class="modal-input" type="email" id="m-email" placeholder="seu@email.com">
+        <div class="modal-error" id="err-email">E-mail inválido.</div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Quero receber notícias de</label>
+        <div class="modal-chips">
+          <button class="modal-chip selected" data-cat="tech" onclick="toggleChip(this)">🖥 Tecnologia</button>
+          <button class="modal-chip selected" data-cat="ia" onclick="toggleChip(this)">🤖 IA</button>
+          <button class="modal-chip selected" data-cat="marketing" onclick="toggleChip(this)">📊 Marketing</button>
+          <button class="modal-chip selected" data-cat="social" onclick="toggleChip(this)">📱 Social Media</button>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Com qual frequência?</label>
+        <div class="modal-freq">
+          <div class="freq-opt"><input type="radio" name="freq" id="f-diario" value="diario" checked><label for="f-diario">Diário</label></div>
+          <div class="freq-opt"><input type="radio" name="freq" id="f-semanal" value="semanal"><label for="f-semanal">Semanal</label></div>
+          <div class="freq-opt"><input type="radio" name="freq" id="f-mensal" value="mensal"><label for="f-mensal">Mensal</label></div>
+        </div>
+      </div>
+      <div class="modal-divider"></div>
+      <button class="modal-submit" id="modal-submit-btn" onclick="modalSubscribe()">✉ Confirmar inscrição grátis</button>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <div class="modal-success-icon">🎉</div>
+      <div class="modal-success-title">Você está dentro!</div>
+      <p class="modal-success-text">Inscrição confirmada. Em breve você receberá as melhores notícias de tech e marketing digital no seu e-mail.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div class="toast" id="toast"><span class="toast-icon" id="toast-icon"></span><span id="toast-msg"></span></div>
+
+<script>
+// ═══════════════════════════════════════
+// STORAGE — subscribers
+// ═══════════════════════════════════════
+function getSubscribers() {
+  try { return JSON.parse(localStorage.getItem('pulse_subscribers') || '[]'); } catch { return []; }
+}
+function saveSubscribers(list) {
+  localStorage.setItem('pulse_subscribers', JSON.stringify(list));
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════════
+// ADMIN PANEL
+// ═══════════════════════════════════════
+function renderAdmin() {
+  const subs = getSubscribers();
+  const total = subs.length;
+  const diario  = subs.filter(s=>s.freq==='diario').length;
+  const semanal = subs.filter(s=>s.freq==='semanal').length;
+  const mensal  = subs.filter(s=>s.freq==='mensal').length;
+
+  document.getElementById('stat-total').textContent  = total;
+  document.getElementById('stat-diario').textContent  = diario;
+  document.getElementById('stat-semanal').textContent = semanal;
+  document.getElementById('stat-mensal').textContent  = mensal;
+
+  // header count
+  document.getElementById('sub-count-header').textContent = total ? `${total} inscritos` : '';
+  document.getElementById('hero-count').textContent = total;
+
+  const tbody = document.getElementById('admin-tbody');
+  const empty = document.getElementById('admin-empty');
+  if (!total) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  const catLabels = {tech:'Tech',ia:'IA',marketing:'Mkt',social:'Social'};
+  const freqBadge = f => `<span class="badge-freq badge-${f}">${f}</span>`;
+  tbody.innerHTML = [...subs].reverse().map((s,i) => `
+    <tr>
+      <td style="color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace">${String(total-i).padStart(3,'0')}</td>
+      <td>${escH(s.name)}</td>
+      <td style="color:rgba(255,255,255,.6);font-family:'JetBrains Mono',monospace;font-size:0.75rem">${escH(s.email)}</td>
+      <td style="font-size:0.75rem;color:rgba(255,255,255,.5)">${(s.interests||[]).map(c=>catLabels[c]||c).join(' · ')}</td>
+      <td>${freqBadge(s.freq||'semanal')}</td>
+      <td style="color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;font-size:0.72rem">${new Date(s.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td>
+    </tr>`).join('');
+}
+
+function exportCSV() {
+  const subs = getSubscribers();
+  if (!subs.length) { showToast('Nenhum inscrito para exportar.','⚠️'); return; }
+  const rows = [['Nome','E-mail','Interesses','Frequência','Data']];
+  subs.forEach(s => rows.push([s.name, s.email, (s.interests||[]).join(';'), s.freq, new Date(s.date).toISOString()]));
+  const csv = rows.map(r => r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = `pulse-inscritos-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast('CSV exportado com sucesso!','📥');
+}
+
+function clearSubscribers() {
+  if (!confirm('Tem certeza? Todos os inscritos serão removidos.')) return;
+  saveSubscribers([]);
+  renderAdmin();
+  showToast('Lista limpa.','🗑');
+}
+
+// ═══════════════════════════════════════
+// CHIP TOGGLE
+// ═══════════════════════════════════════
+function toggleChip(el) {
+  el.classList.toggle('selected');
+}
+
+function getHeroInterests() {
+  return [...document.querySelectorAll('.interests-row .interest-chip.selected')].map(c=>c.dataset.cat);
+}
+function getModalInterests() {
+  return [...document.querySelectorAll('.modal-chips .modal-chip.selected')].map(c=>c.dataset.cat);
+}
+
+// ═══════════════════════════════════════
+// SUBSCRIBE — HERO
+// ═══════════════════════════════════════
+function heroSubscribe() {
+  const nameEl  = document.getElementById('hero-name');
+  const emailEl = document.getElementById('hero-email');
+  const errEl   = document.getElementById('hero-error');
+  const name  = nameEl.value.trim();
+  const email = emailEl.value.trim();
+  errEl.style.display = 'none';
+
+  if (!name)               { errEl.textContent='Por favor, informe seu nome.'; errEl.style.display='block'; return; }
+  if (!isValidEmail(email)){ errEl.textContent='Por favor, informe um e-mail válido.'; errEl.style.display='block'; return; }
+
+  const subs = getSubscribers();
+  if (subs.find(s=>s.email.toLowerCase()===email.toLowerCase())) {
+    errEl.textContent='Este e-mail já está inscrito!'; errEl.style.display='block'; return;
+  }
+
+  const interests = getHeroInterests();
+  subs.push({ name, email, interests: interests.length ? interests : ['tech','ia','marketing','social'], freq:'semanal', date: new Date().toISOString() });
+  saveSubscribers(subs);
+  renderAdmin();
+
+  document.getElementById('hero-form').style.display='none';
+  document.getElementById('hero-success').style.display='flex';
+  showToast(`Bem-vindo(a) à PULSE, ${name}!`,'🎉');
+}
+
+// ═══════════════════════════════════════
+// SUBSCRIBE — MODAL
+// ═══════════════════════════════════════
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal-form-area').style.display='block';
+  document.getElementById('modal-success').style.display='none';
+  document.getElementById('m-name').value='';
+  document.getElementById('m-email').value='';
+  document.querySelectorAll('.modal-chips .modal-chip').forEach(c=>c.classList.add('selected'));
+  document.getElementById('f-semanal').checked=true;
+  clearModalErrors();
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function overlayClick(e) { if(e.target===document.getElementById('modal')) closeModal(); }
+
+function clearModalErrors() {
+  ['m-name','m-email'].forEach(id=>{ document.getElementById(id).classList.remove('error'); });
+  ['err-name','err-email'].forEach(id=>{ document.getElementById(id).style.display='none'; });
+}
+
+function modalSubscribe() {
+  clearModalErrors();
+  const name  = document.getElementById('m-name').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  let valid = true;
+
+  if (!name) {
+    document.getElementById('m-name').classList.add('error');
+    document.getElementById('err-name').style.display='block';
+    valid=false;
+  }
+  if (!isValidEmail(email)) {
+    document.getElementById('m-email').classList.add('error');
+    document.getElementById('err-email').style.display='block';
+    valid=false;
+  }
+  if (!valid) return;
+
+  const subs = getSubscribers();
+  if (subs.find(s=>s.email.toLowerCase()===email.toLowerCase())) {
+    document.getElementById('m-email').classList.add('error');
+    document.getElementById('err-email').textContent='Este e-mail já está inscrito!';
+    document.getElementById('err-email').style.display='block';
+    return;
+  }
+
+  const interests = getModalInterests();
+  const freq = document.querySelector('input[name="freq"]:checked').value;
+  subs.push({ name, email, interests: interests.length ? interests : ['tech','ia','marketing','social'], freq, date: new Date().toISOString() });
+  saveSubscribers(subs);
+  renderAdmin();
+
+  document.getElementById('modal-form-area').style.display='none';
+  document.getElementById('modal-success').style.display='block';
+  showToast(`Bem-vindo(a), ${name}! 🎉`,'✅');
+}
+
+// ═══════════════════════════════════════
+// UTIL
+// ═══════════════════════════════════════
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function escH(str) { return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function openNews(url) { if(url&&url!=='undefined'&&url.startsWith('http')) window.open(url,'_blank'); }
+
+// ═══════════════════════════════════════
+// NEWS ENGINE
+// ═══════════════════════════════════════
+let allNews = [], currentFilter = 'all', countdown = 600, countdownInterval;
+
+document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+
+function startCountdown() {
+  clearInterval(countdownInterval); countdown=600;
+  countdownInterval = setInterval(()=>{
+    countdown--;
+    const m=Math.floor(countdown/60), s=String(countdown%60).padStart(2,'0');
+    document.getElementById('update-timer').textContent=`Próxima atualização em ${m}:${s}`;
+    if(countdown<=0){ clearInterval(countdownInterval); loadNews(); }
+  },1000);
+}
+
+function setProgress(p){ document.getElementById('progress-fill').style.width=p+'%'; }
+function setStatus(t,cls=''){ const el=document.getElementById('status-text'); el.textContent=t; el.className=cls; }
+
+function tagClass(c){ return {tech:'tag-tech',ia:'tag-ia',marketing:'tag-marketing',social:'tag-social'}[c]||'tag-tech'; }
+function tagLabel(c){ return {tech:'Tecnologia',ia:'Inteligência Artificial',marketing:'Marketing Digital',social:'Social Media'}[c]||c; }
+
+function renderFeatured(news) {
+  if (!news.length) return;
+  const [main,...rest]=news.slice(0,3);
+  const container=document.getElementById('featured-container');
+  const mainCard=`<div class="card card--featured" onclick="openNews('${escH(main.url)}')"><div class="card-body"><span class="card-tag ${tagClass(main.category)}">${tagLabel(main.category)}</span><h2 class="card-title">${escH(main.title)}</h2><p class="card-summary">${escH(main.summary)}</p><div class="card-footer"><span class="card-source">${escH(main.source)}</span><span>${escH(main.time)}</span></div></div></div>`;
+  const sideCards=rest.map(n=>`<div class="card card--small" onclick="openNews('${escH(n.url)}')"><div class="card-body"><span class="card-tag ${tagClass(n.category)}">${tagLabel(n.category)}</span><h3 class="card-title">${escH(n.title)}</h3><p class="card-summary" style="font-size:.82rem">${escH(n.summary.substring(0,120))}…</p><div class="card-footer"><span class="card-source">${escH(n.source)}</span><span>${escH(n.time)}</span></div></div></div>`).join('');
+  container.innerHTML=mainCard+`<div style="display:flex;flex-direction:column;gap:1rem">${sideCards}</div>`;
+}
+
+function renderGrid(news) {
+  const container=document.getElementById('news-container');
+  if(!news.length){ container.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted)">🔍 Nenhuma notícia encontrada.</div>`; return; }
+  container.innerHTML=news.map(n=>`<div class="card card--small" onclick="openNews('${escH(n.url)}')"><div class="card-body"><span class="card-tag ${tagClass(n.category)}">${tagLabel(n.category)}</span><h3 class="card-title">${escH(n.title)}</h3><p class="card-summary">${escH(n.summary)}</p><div class="card-footer"><span class="card-source">${escH(n.source)}</span><span>${escH(n.time)}</span></div></div></div>`).join('');
+}
+
+function setFilter(filter,btn){ currentFilter=filter; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); applyFilter(); }
+function filterNews(){ applyFilter(); }
+function applyFilter(){
+  const q=document.getElementById('search-input').value.toLowerCase();
+  let filtered=allNews;
+  if(currentFilter!=='all') filtered=filtered.filter(n=>n.category===currentFilter);
+  if(q) filtered=filtered.filter(n=>n.title.toLowerCase().includes(q)||n.summary.toLowerCase().includes(q));
+  renderFeatured(filtered); renderGrid(filtered.slice(3));
+  document.getElementById('news-count').textContent=`${filtered.length} notícias`;
+}
+
+async function loadNews(){
+  const btn=document.getElementById('refresh-btn');
+  btn.disabled=true; btn.classList.add('spinning');
+  setStatus('Buscando notícias com IA…','status-loading'); setProgress(10);
+  const prompt=`Você é um curador de notícias especializado em tecnologia e marketing digital.\n\nGere uma lista com EXATAMENTE 12 notícias recentes e relevantes de 2025/2026 sobre tecnologia, inteligência artificial, marketing digital e social media.\n\nResponda APENAS com um array JSON válido, sem markdown, sem texto extra. Formato:\n[\n  {\n    "title": "Título da notícia em português",\n    "summary": "Resumo de 2-3 frases explicando o que aconteceu e por que é relevante.",\n    "category": "tech|ia|marketing|social",\n    "source": "Nome da fonte (ex: TechCrunch, MIT, Google Blog)",\n    "time": "Há X horas",\n    "url": "https://exemplo.com"\n  }\n]\n\nCategorias:\n- tech: gadgets, empresas de tecnologia, cibersegurança, startups\n- ia: inteligência artificial, modelos de linguagem, automação\n- marketing: marketing digital, SEO, ads, e-commerce, growth\n- social: redes sociais, criadores de conteúdo, TikTok, Instagram, YouTube\n\nVarie as categorias. Seja preciso e informativo. As notícias devem ser plausíveis para meados de 2026.`;
+  try {
+    setProgress(30);
+    const response=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:2000,tools:[{"type":"web_search_20250305","name":"web_search"}],messages:[{role:"user",content:prompt}]})});
+    setProgress(70);
+    const data=await response.json();
+    const textContent=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    setProgress(90);
+    const jsonMatch=textContent.match(/\[[\s\S]*\]/);
+    if(!jsonMatch) throw new Error('JSON não encontrado');
+    allNews=JSON.parse(jsonMatch[0]);
+    setProgress(100); setTimeout(()=>setProgress(0),600);
+    applyFilter(); setStatus('✓ Atualizado agora','status-ok');
+    document.getElementById('news-count').textContent=`${allNews.length} notícias`;
+    startCountdown();
+  } catch(err) {
+    console.error(err); setProgress(0);
+    setStatus('Erro ao carregar — usando cache','status-error');
+    if(!allNews.length){ allNews=getFallback(); applyFilter(); }
+  } finally { btn.disabled=false; btn.classList.remove('spinning'); }
+}
+
+function getFallback(){return[{title:"OpenAI lança GPT-5 com capacidades multimodais avançadas",summary:"O novo modelo da OpenAI consegue processar texto, imagem e vídeo simultaneamente, marcando um salto significativo na IA generativa. Empresas já testam integração com fluxos de trabalho corporativos.",category:"ia",source:"OpenAI Blog",time:"Há 2 horas",url:"https://openai.com"},{title:"Google anuncia nova atualização de algoritmo focada em experiência do usuário",summary:"A atualização Core Update de 2026 prioriza sites com carregamento rápido e conteúdo original, impactando rankings de SEO em todo o mundo. Especialistas recomendam revisão imediata de estratégias.",category:"marketing",source:"Google Search Central",time:"Há 4 horas",url:"https://developers.google.com/search"},{title:"TikTok Shop bate recorde de vendas no Brasil com R$ 2 bilhões em um mês",summary:"O social commerce da plataforma cresceu 340% no último trimestre, consolidando o TikTok como canal essencial para marcas de e-commerce. Live shopping lidera as conversões.",category:"social",source:"E-Commerce Brasil",time:"Há 5 horas",url:"https://ecommercebrasil.com.br"},{title:"Apple lança chip M4 Ultra com foco em processamento de IA local",summary:"O novo processador da Apple processa modelos de IA diretamente no dispositivo, sem precisar da nuvem, prometendo maior privacidade e velocidade para criadores de conteúdo.",category:"tech",source:"Apple Newsroom",time:"Há 6 horas",url:"https://apple.com/newsroom"},{title:"Meta AI integra assistente avançado ao WhatsApp Business no Brasil",summary:"Pequenas e médias empresas podem agora usar IA para responder clientes automaticamente no WhatsApp, reduzindo o tempo de resposta em até 80% segundo dados beta.",category:"marketing",source:"Meta Business",time:"Há 7 horas",url:"https://business.facebook.com"},{title:"Anthropic revela Claude 4 com raciocínio aprimorado para tarefas complexas",summary:"O novo modelo da Anthropic demonstra capacidade de resolver problemas de múltiplas etapas com precisão recorde, superando benchmarks anteriores em matemática e programação.",category:"ia",source:"Anthropic",time:"Há 8 horas",url:"https://anthropic.com"},{title:"Instagram testa feed cronológico com destaque para Reels curtos",summary:"A mudança no algoritmo do Instagram favorece vídeos de até 30 segundos e retorna parcialmente ao feed cronológico, representando uma mudança estratégica para criadores.",category:"social",source:"Social Media Today",time:"Há 9 horas",url:"https://socialmediatoday.com"},{title:"Cybersegurança: ataques com IA aumentam 500% em 2026 segundo relatório",summary:"Hackers utilizam modelos generativos para criar phishing ultra-personalizado e deepfakes convincentes. Empresas de segurança alertam para necessidade de defesas baseadas em IA.",category:"tech",source:"Kaspersky Lab",time:"Há 11 horas",url:"https://kaspersky.com"},{title:"LinkedIn lança ferramentas de IA para otimização de campanhas B2B",summary:"Novos recursos de IA do LinkedIn permitem segmentação preditiva de audiência e geração automática de criativos, prometendo reduzir custo por lead em campanhas B2B.",category:"marketing",source:"LinkedIn Marketing Blog",time:"Há 12 horas",url:"https://marketing.linkedin.com"},{title:"Startup brasileira cria IA que traduz vídeos mantendo voz original do criador",summary:"A tecnologia de voice cloning permite que youtubers e podcasters alcancem audiências globais sem perder a autenticidade da sua voz, atraindo investimento de R$ 50 milhões.",category:"ia",source:"Startups.com.br",time:"Há 14 horas",url:"https://startups.com.br"},{title:"Samsung anuncia foldable ultrafino com tela de 8 polegadas sem dobra visível",summary:"O Galaxy Z Fold 8 traz nova tecnologia de dobradiça que elimina a marca central da tela, além de câmera de 200MP e suporte nativo a apps de IA generativa.",category:"tech",source:"The Verge",time:"Há 16 horas",url:"https://theverge.com"},{title:"Pinterest registra crescimento de 45% em buscas por produtos com intenção de compra",summary:"A plataforma visual se consolida como canal de descoberta para e-commerce, com usuários buscando ativamente produtos para comprar. Marcas de moda e casa lideram conversões.",category:"social",source:"Pinterest Business",time:"Há 18 horas",url:"https://business.pinterest.com"}];}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+renderAdmin();
+loadNews();
+</script>
+</body>
+</html>
